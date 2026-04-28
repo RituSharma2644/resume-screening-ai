@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Screening AI</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body style="background: #f4f6f9;">
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+        <h2 class="text-center mb-4">🚀 Resume Screening AI</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <input class="form-control" type="file" name="resume" required>
+                <small id="file-name" class="text-primary"></small>
+            </div>
+
+            <div class="mb-3">
+                <textarea class="form-control" name="job_desc" placeholder="Enter Job Description" rows="5"></textarea>
+            </div>
+
+            <div class="text-center">
+                <button class="btn btn-primary px-4">Check Match</button>
+            </div>
+
+        </form>
+
+        <!-- ✅ ERROR MESSAGE -->
+        {% if error %}
+        <div class="alert alert-danger mt-3">
+            {{ error }}
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- ✅ RESULT SECTION FIX -->
+    {% if score is not none %}
+    <div class="card shadow mt-4 p-4 text-center">
+
+        <h3>📊 Match Score</h3>
+        <h1 class="text-success">{{score}}%</h1>
+
+        <p class="text-success">✅ Resume processed successfully</p>
+
+    </div>
+    {% endif %}
+
+    <!-- SKILLS -->
+    <div class="row mt-4">
+
+        {% if resume_skills %}
+        <div class="col-md-4">
+            <div class="card shadow p-3">
+                <h5>✅ Resume Skills</h5>
+                <ul>
+                    {% for skill in resume_skills %}
+                        <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if job_skills %}
+        <div class="col-md-4">
+            <div class="card shadow p-3">
+                <h5>📌 Job Skills</h5>
+                <ul>
+                    {% for skill in job_skills %}
+                        <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if missing_skills %}
+        <div class="col-md-4">
+            <div class="card shadow p-3">
+                <h5 class="text-danger">❌ Missing Skills</h5>
+                <ul>
+                    {% for skill in missing_skills %}
+                        <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- SUGGESTIONS -->
+    {% if suggestions %}
+    <div class="card shadow mt-4 p-4">
+        <h5>🤖 AI Suggestions</h5>
+        <ul>
+            {% for s in suggestions %}
+                <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+document.querySelector('input[type="file"]').addEventListener('change', function(e) {
+    document.getElementById('file-name').innerText = "Selected: " + e.target.files[0].name;
+});
+</script>
+
+</body>
+</html>
